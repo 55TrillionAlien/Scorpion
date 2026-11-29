@@ -95,10 +95,65 @@ function draw(){ $('plot').replaceChildren();const n=selectedName;if(!n)return;$
 if(weekly){for(const p of all)map.set(day(time(p.at)),p);for(let i=6;i>=0;i--){const d=day(now-i*86400000);slots.push({label:d.slice(5),p:map.get(d)})}}else{const h=Math.floor(now/3600000)*3600000;for(const p of all)if(time(p.at)>=now-86400000&&time(p.at)<=now)map.set(Math.floor(time(p.at)/3600000)*3600000,p);for(let i=23;i>=0;i--){const t=h-i*3600000;slots.push({label:hour(t),p:map.get(t)})}}
 const vals=slots.filter(s=>s.p).map(s=>s.p.power/1000);$('note').textContent=vals.length?n+' · 정상 기록 '+vals.length+'건 · 단위 K · 빈 구간은 조회 기록 없음':'정상 조회 기록이 아직 없습니다.';if(!vals.length){svg('text',{x:320,y:100,'text-anchor':'middle',fill:'#64748b','font-size':14},'성장 기록 누적 대기');return}
 let lo=Math.floor(Math.min(...vals)),hi=Math.ceil(Math.max(...vals));if(hi===lo)hi=lo+1;const pad=Math.max(1,(hi-lo)*.12);lo=Math.max(0,lo-pad);hi+=pad;const x=i=>65+i*555/Math.max(1,slots.length-1),y=v=>165-(v-lo)*140/(hi-lo);for(let i=0;i<4;i++){const v=lo+(hi-lo)*i/3;svg('line',{x1:65,y1:y(v),x2:620,y2:y(v),stroke:'#dce5ef','stroke-dasharray':'4 4'});svg('text',{x:58,y:y(v)+4,'text-anchor':'end',fill:'#475569','font-size':10},fmt(Math.round(v)))}let previous=null;slots.forEach((s,i)=>{if(i===0||i===slots.length-1||weekly||i%4===0)svg('text',{x:x(i),y:187,'text-anchor':'middle',fill:'#475569','font-size':10},s.label);if(!s.p){previous=null;return}const yy=y(s.p.power/1000);if(previous)svg('line',{x1:previous.x,y1:previous.y,x2:x(i),y2:yy,stroke:'#2563eb','stroke-width':2});const dot=svg('circle',{cx:x(i),cy:yy,r:3.5,fill:'#1d4ed8'});const title=document.createElementNS('http://www.w3.org/2000/svg','title');title.textContent=s.p.at+' / '+fmt(s.p.power);dot.append(title);previous={x:x(i),y:yy}})}
-let lastSignature=null;
+let lastSnapshot=null, requesting=false, loading=null;
+const REFRESH_ENDPOINT='https://kerijbxpzspdmfozfxhh.supabase.co//functions/v1/bright-worker';
+const REFRESH_PUBLIC_KEY='sb_publishable_Xq77arBm6c9x0hv8GLKIoA_9lguGWHO';
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function feedback(message,warning=false){$('refreshFeedback').textContent=message;$('refreshFeedback').classList.toggle('warn',warning)}
 async function get(file){const r=await fetch('./'+file+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(file+' HTTP '+r.status);return r.json()}
-async function load(manual=false){if(busy)return;busy=true;$('reload').disabled=true;$('reload').textContent='불러오는 중…';if(manual)$('refreshFeedback').textContent='저장된 최신 데이터를 확인하는 중입니다.';try{const [roster,data]=await Promise.all([get('members.json'),get('players.json')]);if(!Array.isArray(roster)||!Array.isArray(data.players))throw Error('데이터 형식 오류');const signature=JSON.stringify([roster,data]);const changed=lastSignature!==signature;names=roster;history=data.history||{};const map=new Map(data.players.map(p=>[p.name,p]));players=names.map(name=>({name,...map.get(name)}));const success=players.filter(p=>p.status==='success'&&ok(p.power)).length;const show=t=>Number.isFinite(time(t))?new Date(time(t)).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'기록 없음';$('status').textContent='최근 정상 데이터 갱신: '+show(data.updatedAt)+' · 최근 조회 '+success+'/'+names.length+'명'+(data.lastAttemptAt?' · 최근 시도 '+show(data.lastAttemptAt):'');$('status').className=success<names.length?'warn':'';render();if(manual)$('refreshFeedback').textContent=(changed?'최신 데이터 반영 완료':'확인 완료 · 새로운 저장 데이터 없음')+' ('+new Date().toLocaleTimeString('ko-KR')+')';lastSignature=signature;}catch(e){$('status').textContent='데이터 불러오기 실패: '+e.message+' · 기존 표시 유지';$('status').className='warn';if(manual)$('refreshFeedback').textContent='불러오기 실패 · 다시 시도해 주세요.'}finally{busy=false;$('reload').disabled=false;$('reload').textContent='최신 데이터 불러오기'}}
-$('search').oninput=render;$('jobFilter').onchange=render;$('sort').onchange=render;$('period').onchange=draw;$('reload').onclick=()=>load(true);load();setInterval(()=>load(false),60000);
+function load(){
+  if(loading)return loading;
+  loading=(async()=>{
+    try{
+      const [roster,data]=await Promise.all([get('members.json'),get('players.json')]);
+      if(!Array.isArray(roster)||!Array.isArray(data.players))throw Error('데이터 형식 오류');
+      // Never replace a newer snapshot with an older CDN response.
+      if(lastSnapshot&&time(data.lastAttemptAt||data.updatedAt)<time(lastSnapshot.lastAttemptAt||lastSnapshot.updatedAt))return lastSnapshot;
+      names=roster;history=data.history||{};const map=new Map(data.players.map(p=>[p.name,p]));players=names.map(name=>({name,...map.get(name)}));
+      const success=players.filter(p=>p.status==='success'&&ok(p.power)).length;
+      const show=t=>Number.isFinite(time(t))?new Date(time(t)).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'기록 없음';
+      $('status').textContent='최근 정상 데이터 갱신: '+show(data.updatedAt)+' · 최근 조회 '+success+'/'+names.length+'명'+(data.lastAttemptAt?' · 최근 시도 '+show(data.lastAttemptAt):'');
+      $('status').className=success<names.length?'warn':'';render();
+      lastSnapshot=data;return data;
+    }catch(e){$('status').textContent='데이터 불러오기 실패: '+e.message+' · 기존 표시 유지';$('status').className='warn';return null;}
+  })().finally(()=>{loading=null});
+  return loading;
+}
+async function requestRefresh(){
+  if(requesting)return;
+  requesting=true;$('reload').disabled=true;$('reload').textContent='공식 갱신 요청 중…';feedback('NC 공식 데이터 신규 조회를 요청합니다.');
+  try{
+    const baseline=await load();
+    const baselineAt=time(baseline?.lastAttemptAt||baseline?.updatedAt);
+    const response=await fetch(REFRESH_ENDPOINT,{method:'POST',headers:{apikey:REFRESH_PUBLIC_KEY,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(30000)});
+    const result=await response.json();
+    if(!response.ok&&response.status!==429)throw Error(result.error||'HTTP '+response.status);
+    const requestedAt=time(result.requestedAt);
+    if(!Number.isFinite(requestedAt))throw Error('갱신 요청 시각을 확인할 수 없습니다.');
+    const limited=response.status===429;
+    if(limited){
+      const recent=await load();
+      if(recent&&time(recent.lastAttemptAt||recent.updatedAt)>=requestedAt){
+        const n=Number(recent.successCount);feedback('최근 공식 갱신 결과 반영 · '+n+'/'+recent.totalCount+'명 · '+Math.max(1,Math.ceil(Number(result.retryAfter)/60))+'분 후 다시 요청 가능',n<recent.totalCount);return;
+      }
+    }
+    $('reload').textContent='공식 데이터 수집 중…';
+    const started=Date.now(),deadline=started+300000;
+    const threshold=limited?requestedAt:Math.max(requestedAt,Number.isFinite(baselineAt)?baselineAt+1:0);
+    while(Date.now()<deadline){
+      feedback((limited?'최근 요청의 결과를 확인 중':'공식 데이터 수집 및 배포 확인 중')+' · '+Math.floor((Date.now()-started)/1000)+'초');
+      await pause(10000);
+      const data=await load();
+      if(!data||!(time(data.lastAttemptAt||data.updatedAt)>=threshold))continue;
+      const n=Number(data.successCount),total=Number(data.totalCount);
+      if(n>0&&time(data.updatedAt)>=threshold){feedback(n===total?'최신 공식 데이터 반영 완료 · '+n+'/'+total+'명':'일부 공식 데이터 반영 · '+n+'/'+total+'명 · 실패한 캐릭터는 기존 값 유지',n!==total);return;}
+      if(n===0){feedback('새 공식 조회에서 정상 수집된 캐릭터가 없습니다. 기존 기록을 유지합니다.',true);return;}
+    }
+    feedback('공식 조회 또는 배포 지연 · 기존 데이터 유지. 새 데이터가 배포되면 자동 반영됩니다.',true);
+  }catch(e){feedback('공식 갱신 요청 확인 실패 · '+e.message+' · 기존 데이터 유지',true);}
+  finally{requesting=false;$('reload').disabled=false;$('reload').textContent='최신 데이터 불러오기';}
+}
+$('search').oninput=render;$('jobFilter').onchange=render;$('sort').onchange=render;$('period').onchange=draw;$('reload').onclick=requestRefresh;load();setInterval(load,60000);
 </script><script type="module">
 const SUPABASE_URL = "https://kerijbxpzspdmfozfxhh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xq77arBm6c9x0hv8GLKIoA_9lguGWHO";
