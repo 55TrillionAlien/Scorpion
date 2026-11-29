@@ -1,7 +1,7 @@
 {
   "source": "NC AION2",
-  "updatedAt": "2026-11-29T15:56:13+09:00",
-  "lastAttemptAt": "2026-11-29T15:56:13+09:00",
+  "updatedAt": "2026-11-29T17:11:24+09:00",
+  "lastAttemptAt": "2026-11-29T17:11:24+09:00",
   "successCount": 17,
   "totalCount": 17,
   "players": [
@@ -11,7 +11,7 @@
       "power": 1215687,
       "itemLevel": 7008,
       "characterId": "qkievOI_8Q3CkS_kBcpkiFfvHyghdM8rtmKrbGFWGhw=",
-      "updatedAt": "2026-11-29T15:55:32+09:00",
+      "updatedAt": "2026-11-29T17:10:42+09:00",
       "status": "success"
     },
     {
@@ -20,7 +20,7 @@
       "power": 1135321,
       "itemLevel": 6950,
       "characterId": "qkievOI_8Q3CkS_kBcpkiOLTEa8VroGWwz1LvSZwXtk=",
-      "updatedAt": "2026-11-29T15:55:34+09:00",
+      "updatedAt": "2026-11-29T17:10:44+09:00",
       "status": "success"
     },
     {
@@ -29,7 +29,7 @@
       "power": 1050875,
       "itemLevel": 6847,
       "characterId": "qkievOI_8Q3CkS_kBcpkiKd2cuC4fFwtmnp5Zy6Mdfo=",
-      "updatedAt": "2026-11-29T15:55:37+09:00",
+      "updatedAt": "2026-11-29T17:10:47+09:00",
       "status": "success"
     },
     {
@@ -38,16 +38,16 @@
       "power": 1035343,
       "itemLevel": 6707,
       "characterId": "qkievOI_8Q3CkS_kBcpkiCI3QSJ0q3FdY__bx9VZsNE=",
-      "updatedAt": "2026-11-29T15:55:39+09:00",
+      "updatedAt": "2026-11-29T17:10:49+09:00",
       "status": "success"
     },
     {
       "name": "파멸의염화",
       "job": "마도성",
-      "power": 703127,
-      "itemLevel": 5626,
+      "power": 708778,
+      "itemLevel": 5644,
       "characterId": "qkievOI_8Q3CkS_kBcpkiC0IzWOSeV5dfUpwS44FQgI=",
-      "updatedAt": "2026-11-29T15:55:42+09:00",
+      "updatedAt": "2026-11-29T17:10:52+09:00",
       "status": "success"
     },
     {
@@ -56,7 +56,7 @@
       "power": 611200,
       "itemLevel": 5566,
       "characterId": "qkievOI_8Q3CkS_kBcpkiE9Jy3O5t27GcS_YaK-2bAw=",
-      "updatedAt": "2026-11-29T15:55:44+09:00",
+      "updatedAt": "2026-11-29T17:10:54+09:00",
       "status": "success"
     },
     {
@@ -65,7 +65,7 @@
       "power": 622006,
       "itemLevel": 5389,
       "characterId": "qkievOI_8Q3CkS_kBcpkiMxlfU9TUPxooro7It0z2TU=",
-      "updatedAt": "2026-11-29T15:55:47+09:00",
+      "updatedAt": "2026-11-29T17:10:57+09:00",
       "status": "success"
     },
     {
@@ -74,7 +74,7 @@
       "power": 583269,
       "itemLevel": 5223,
       "characterId": "qkievOI_8Q3CkS_kBcpkiFk8Q5CVRCZ-EaFWJWdsMpY=",
-      "updatedAt": "2026-11-29T15:55:49+09:00",
+      "updatedAt": "2026-11-29T17:10:59+09:00",
       "status": "success"
     },
     {
@@ -83,7 +83,7 @@
       "power": 584432,
       "itemLevel": 4989,
       "characterId": "qkievOI_8Q3CkS_kBcpkiFViq5XQshmUjzV9zeNJiYw=",
-      "updatedAt": "2026-11-29T15:55:51+09:00",
+      "updatedAt": "2026-11-29T17:11:02+09:00",
       "status": "success"
     },
     {
@@ -92,7 +92,7 @@
       "power": 574878,
       "itemLevel": 5388,
       "characterId": "qkievOI_8Q3CkS_kBcpkiJOYmBxMxGLvQ5hQD9T3-dI=",
-      "updatedAt": "2026-11-29T15:55:54+09:00",
+      "updatedAt": "2026-11-29T17:11:04+09:00",
       "status": "success"
     },
     {
@@ -101,7 +101,7 @@
       "power": 553733,
       "itemLevel": 5215,
       "characterId": "qkievOI_8Q3CkS_kBcpkiI_QTRBI5XX1SSo9MDXvGy8=",
-      "updatedAt": "2026-11-29T15:55:56+09:00",
+      "updatedAt": "2026-11-29T17:11:07+09:00",
       "status": "success"
     },
     {
@@ -110,16 +110,16 @@
       "power": 530749,
       "itemLevel": 4854,
       "characterId": "qkievOI_8Q3CkS_kBcpkiEP93tvgzZkj3k3SyfzdTWc=",
-      "updatedAt": "2026-11-29T15:55:59+09:00",
+      "updatedAt": "2026-11-29T17:11:09+09:00",
       "status": "success"
     },
     {
       "name": "심연의염화",
       "job": "궁성",
-      "power": 522808,
-      "itemLevel": 4954,
+      "power": 523321,
+      "itemLevel": 4961,
       "characterId": "qkievOI_8Q3CkS_kBcpkiKlCRpXHlTzbwzYcPwSUU70=",
-      "updatedAt": "2026-11-29T15:56:01+09:00",
+      "updatedAt": "2026-11-29T17:11:12+09:00",
       "status": "success"
     },
     {
@@ -128,7 +128,7 @@
       "power": 552305,
       "itemLevel": 4731,
       "characterId": "qkievOI_8Q3CkS_kBcpkiGJFXOe88l79RB8IcpA51oA=",
-      "updatedAt": "2026-11-29T15:56:03+09:00",
+      "updatedAt": "2026-11-29T17:11:14+09:00",
       "status": "success"
     },
     {
@@ -137,25 +137,25 @@
       "power": 429654,
       "itemLevel": 4187,
       "characterId": "qkievOI_8Q3CkS_kBcpkiLK_ppNmjsve2OoVJNWuUHg=",
-      "updatedAt": "2026-11-29T15:56:06+09:00",
+      "updatedAt": "2026-11-29T17:11:17+09:00",
       "status": "success"
     },
     {
       "name": "할만해요",
       "job": "궁성",
-      "power": 537054,
-      "itemLevel": 4583,
+      "power": 552105,
+      "itemLevel": 4609,
       "characterId": "qkievOI_8Q3CkS_kBcpkiGCuk8H0Gyye_QEpWq5BuX0=",
-      "updatedAt": "2026-11-29T15:56:08+09:00",
+      "updatedAt": "2026-11-29T17:11:19+09:00",
       "status": "success"
     },
     {
       "name": "혼돈의염화",
       "job": "살성",
-      "power": 591828,
-      "itemLevel": 4925,
+      "power": 592676,
+      "itemLevel": 4931,
       "characterId": "qkievOI_8Q3CkS_kBcpkiMBATZMagtW64gavjBiYgcA=",
-      "updatedAt": "2026-11-29T15:56:11+09:00",
+      "updatedAt": "2026-11-29T17:11:22+09:00",
       "status": "success"
     }
   ],
@@ -665,6 +665,11 @@
         "at": "2026-11-29T15:55:32+09:00",
         "power": 1215687,
         "itemLevel": 7008
+      },
+      {
+        "at": "2026-11-29T17:10:42+09:00",
+        "power": 1215687,
+        "itemLevel": 7008
       }
     ],
     "시크한허니": [
@@ -1170,6 +1175,11 @@
       },
       {
         "at": "2026-11-29T15:55:34+09:00",
+        "power": 1135321,
+        "itemLevel": 6950
+      },
+      {
+        "at": "2026-11-29T17:10:44+09:00",
         "power": 1135321,
         "itemLevel": 6950
       }
@@ -1679,6 +1689,11 @@
         "at": "2026-11-29T15:55:37+09:00",
         "power": 1050875,
         "itemLevel": 6847
+      },
+      {
+        "at": "2026-11-29T17:10:47+09:00",
+        "power": 1050875,
+        "itemLevel": 6847
       }
     ],
     "뺏뙈지": [
@@ -2184,6 +2199,11 @@
       },
       {
         "at": "2026-11-29T15:55:39+09:00",
+        "power": 1035343,
+        "itemLevel": 6707
+      },
+      {
+        "at": "2026-11-29T17:10:49+09:00",
         "power": 1035343,
         "itemLevel": 6707
       }
@@ -2693,6 +2713,11 @@
         "at": "2026-11-29T15:55:42+09:00",
         "power": 703127,
         "itemLevel": 5626
+      },
+      {
+        "at": "2026-11-29T17:10:52+09:00",
+        "power": 708778,
+        "itemLevel": 5644
       }
     ],
     "할만헤진": [
@@ -3198,6 +3223,11 @@
       },
       {
         "at": "2026-11-29T15:55:44+09:00",
+        "power": 611200,
+        "itemLevel": 5566
+      },
+      {
+        "at": "2026-11-29T17:10:54+09:00",
         "power": 611200,
         "itemLevel": 5566
       }
@@ -3707,6 +3737,11 @@
         "at": "2026-11-29T15:55:47+09:00",
         "power": 622006,
         "itemLevel": 5389
+      },
+      {
+        "at": "2026-11-29T17:10:57+09:00",
+        "power": 622006,
+        "itemLevel": 5389
       }
     ],
     "심판의염화": [
@@ -4212,6 +4247,11 @@
       },
       {
         "at": "2026-11-29T15:55:49+09:00",
+        "power": 583269,
+        "itemLevel": 5223
+      },
+      {
+        "at": "2026-11-29T17:10:59+09:00",
         "power": 583269,
         "itemLevel": 5223
       }
@@ -4721,6 +4761,11 @@
         "at": "2026-11-29T15:55:51+09:00",
         "power": 584432,
         "itemLevel": 4989
+      },
+      {
+        "at": "2026-11-29T17:11:02+09:00",
+        "power": 584432,
+        "itemLevel": 4989
       }
     ],
     "짬뙈지": [
@@ -5228,6 +5273,11 @@
         "at": "2026-11-29T15:55:54+09:00",
         "power": 574878,
         "itemLevel": 5388
+      },
+      {
+        "at": "2026-11-29T17:11:04+09:00",
+        "power": 574878,
+        "itemLevel": 5388
       }
     ],
     "할만해지": [
@@ -5728,6 +5778,11 @@
       },
       {
         "at": "2026-11-29T15:55:56+09:00",
+        "power": 553733,
+        "itemLevel": 5215
+      },
+      {
+        "at": "2026-11-29T17:11:07+09:00",
         "power": 553733,
         "itemLevel": 5215
       }
@@ -6232,6 +6287,11 @@
         "at": "2026-11-29T15:55:59+09:00",
         "power": 530749,
         "itemLevel": 4854
+      },
+      {
+        "at": "2026-11-29T17:11:09+09:00",
+        "power": 530749,
+        "itemLevel": 4854
       }
     ],
     "심연의염화": [
@@ -6734,6 +6794,11 @@
         "at": "2026-11-29T15:56:01+09:00",
         "power": 522808,
         "itemLevel": 4954
+      },
+      {
+        "at": "2026-11-29T17:11:12+09:00",
+        "power": 523321,
+        "itemLevel": 4961
       }
     ],
     "뒤통수허니": [
@@ -7234,6 +7299,11 @@
       },
       {
         "at": "2026-11-29T15:56:03+09:00",
+        "power": 552305,
+        "itemLevel": 4731
+      },
+      {
+        "at": "2026-11-29T17:11:14+09:00",
         "power": 552305,
         "itemLevel": 4731
       }
@@ -7738,6 +7808,11 @@
         "at": "2026-11-29T15:56:06+09:00",
         "power": 429654,
         "itemLevel": 4187
+      },
+      {
+        "at": "2026-11-29T17:11:17+09:00",
+        "power": 429654,
+        "itemLevel": 4187
       }
     ],
     "할만해요": [
@@ -8240,6 +8315,11 @@
         "at": "2026-11-29T15:56:08+09:00",
         "power": 537054,
         "itemLevel": 4583
+      },
+      {
+        "at": "2026-11-29T17:11:19+09:00",
+        "power": 552105,
+        "itemLevel": 4609
       }
     ],
     "혼돈의염화": [
@@ -8362,6 +8442,11 @@
         "at": "2026-11-29T15:56:11+09:00",
         "power": 591828,
         "itemLevel": 4925
+      },
+      {
+        "at": "2026-11-29T17:11:22+09:00",
+        "power": 592676,
+        "itemLevel": 4931
       }
     ]
   }
