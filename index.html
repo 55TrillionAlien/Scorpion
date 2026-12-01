@@ -98,62 +98,179 @@ let lo=Math.floor(Math.min(...vals)),hi=Math.ceil(Math.max(...vals));if(hi===lo)
 let lastSnapshot=null, requesting=false, loading=null;
 const REFRESH_ENDPOINT='https://kerijbxpzspdmfozfxhh.supabase.co//functions/v1/bright-worker';
 const REFRESH_PUBLIC_KEY='sb_publishable_Xq77arBm6c9x0hv8GLKIoA_9lguGWHO';
+
+const NAS_API='https://kerijbxpzspdmfozfxhh.supabase.co/rest/v1';
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function feedback(message,warning=false){$('refreshFeedback').textContent=message;$('refreshFeedback').classList.toggle('warn',warning)}
-async function get(file){const r=await fetch('./'+file+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error(file+' HTTP '+r.status);return r.json()}
+
+function feedback(message,warning=false){
+  $('refreshFeedback').textContent=message;
+  $('refreshFeedback').classList.toggle('warn',warning);
+}
+
+async function nasRequest(path,options={}){
+  const response=await fetch(NAS_API+path,{
+    ...options,
+    headers:{
+      apikey:REFRESH_PUBLIC_KEY,
+      'Content-Type':'application/json'
+    },
+    cache:'no-store',
+    signal:AbortSignal.timeout(15000)
+  });
+
+  if(!response.ok){
+    throw Error('Supabase HTTP '+response.status);
+  }
+
+  return response.json();
+}
+
+async function getSnapshot(){
+  const rows=await nasRequest(
+    '/scorpion_snapshot?id=eq.1&select=payload'
+  );
+
+  if(!rows.length||!Array.isArray(rows[0].payload?.players)){
+    throw Error('NAS 데이터 없음');
+  }
+
+  return rows[0].payload;
+}
+
 function load(){
   if(loading)return loading;
+
   loading=(async()=>{
     try{
-      const [roster,data]=await Promise.all([get('members.json'),get('players.json')]);
-      if(!Array.isArray(roster)||!Array.isArray(data.players))throw Error('데이터 형식 오류');
-      // Never replace a newer snapshot with an older CDN response.
-      if(lastSnapshot&&time(data.lastAttemptAt||data.updatedAt)<time(lastSnapshot.lastAttemptAt||lastSnapshot.updatedAt))return lastSnapshot;
-      names=roster;history=data.history||{};const map=new Map(data.players.map(p=>[p.name,p]));players=names.map(name=>({name,...map.get(name)}));
-      const success=players.filter(p=>p.status==='success'&&ok(p.power)).length;
-      const show=t=>Number.isFinite(time(t))?new Date(time(t)).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'기록 없음';
-      $('status').textContent='최근 정상 데이터 갱신: '+show(data.updatedAt)+' · 최근 조회 '+success+'/'+names.length+'명'+(data.lastAttemptAt?' · 최근 시도 '+show(data.lastAttemptAt):'');
-      $('status').className=success<names.length?'warn':'';render();
-      lastSnapshot=data;return data;
-    }catch(e){$('status').textContent='데이터 불러오기 실패: '+e.message+' · 기존 표시 유지';$('status').className='warn';return null;}
+      const data=await getSnapshot();
+
+      if(lastSnapshot&&
+        time(data.lastAttemptAt||data.updatedAt)<
+        time(lastSnapshot.lastAttemptAt||lastSnapshot.updatedAt)){
+        return lastSnapshot;
+      }
+
+      players=data.players;
+      names=players.map(p=>p.name);
+      history=data.history||{};
+
+      const success=players.filter(
+        p=>p.status==='success'&&ok(p.power)
+      ).length;
+
+      const show=t=>Number.isFinite(time(t))
+        ?new Date(time(t)).toLocaleString('ko-KR',{
+          timeZone:'Asia/Seoul'
+        })
+        :'기록 없음';
+
+      $('status').textContent=
+        'NAS 최근 갱신: '+show(data.updatedAt)+
+        ' · 정상 조회 '+success+'/'+names.length+'명'+
+        (data.lastAttemptAt
+          ?' · 최근 시도 '+show(data.lastAttemptAt):'');
+
+      $('status').className=
+        success<names.length?'warn':'';
+
+      render();
+      lastSnapshot=data;
+      return data;
+
+    }catch(e){
+      $('status').textContent=
+        'NAS 데이터 불러오기 실패: '+e.message+
+        ' · 기존 표시 유지';
+      $('status').className='warn';
+      return null;
+    }
   })().finally(()=>{loading=null});
+
   return loading;
 }
+
 async function requestRefresh(){
   if(requesting)return;
-  requesting=true;$('reload').disabled=true;$('reload').textContent='공식 갱신 요청 중…';feedback('NC 공식 데이터 신규 조회를 요청합니다.');
+
+  requesting=true;
+  $('reload').disabled=true;
+  $('reload').textContent='NAS 갱신 요청 중…';
+
   try{
-    const baseline=await load();
-    const baselineAt=time(baseline?.lastAttemptAt||baseline?.updatedAt);
-    const response=await fetch(REFRESH_ENDPOINT,{method:'POST',headers:{apikey:REFRESH_PUBLIC_KEY,'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(30000)});
-    const result=await response.json();
-    if(!response.ok&&response.status!==429)throw Error(result.error||'HTTP '+response.status);
+    const result=await nasRequest(
+      '/rpc/scorpion_request_nas_refresh',
+      {method:'POST',body:'{}'}
+    );
+
     const requestedAt=time(result.requestedAt);
-    if(!Number.isFinite(requestedAt))throw Error('갱신 요청 시각을 확인할 수 없습니다.');
-    const limited=response.status===429;
-    if(limited){
-      const recent=await load();
-      if(recent&&time(recent.lastAttemptAt||recent.updatedAt)>=requestedAt){
-        const n=Number(recent.successCount);feedback('최근 공식 갱신 결과 반영 · '+n+'/'+recent.totalCount+'명 · '+Math.max(1,Math.ceil(Number(result.retryAfter)/60))+'분 후 다시 요청 가능',n<recent.totalCount);return;
-      }
+
+    if(!Number.isFinite(requestedAt)){
+      throw Error('갱신 요청 시각 확인 실패');
     }
-    $('reload').textContent='공식 데이터 수집 중…';
-    const started=Date.now(),deadline=started+300000;
-    const threshold=limited?requestedAt:Math.max(requestedAt,Number.isFinite(baselineAt)?baselineAt+1:0);
+
+    const limited=!result.accepted;
+    const started=Date.now();
+    const deadline=started+600000;
+
+    $('reload').textContent='NAS 데이터 갱신 중…';
+
     while(Date.now()<deadline){
-      feedback((limited?'최근 요청의 결과를 확인 중':'공식 데이터 수집 및 배포 확인 중')+' · '+Math.floor((Date.now()-started)/1000)+'초');
-      await pause(10000);
       const data=await load();
-      if(!data||!(time(data.lastAttemptAt||data.updatedAt)>=threshold))continue;
-      const n=Number(data.successCount),total=Number(data.totalCount);
-      if(n>0&&time(data.updatedAt)>=threshold){feedback(n===total?'최신 공식 데이터 반영 완료 · '+n+'/'+total+'명':'일부 공식 데이터 반영 · '+n+'/'+total+'명 · 실패한 캐릭터는 기존 값 유지',n!==total);return;}
-      if(n===0){feedback('새 공식 조회에서 정상 수집된 캐릭터가 없습니다. 기존 기록을 유지합니다.',true);return;}
+
+      if(data&&
+        time(data.lastAttemptAt||data.updatedAt)>=requestedAt){
+
+        const n=Number(data.successCount);
+        const total=Number(data.totalCount);
+
+        if(n>0&&time(data.updatedAt)>=requestedAt){
+          feedback(
+            (limited?'최근 공식 조회 결과 · ':'NAS 갱신 완료 · ')+
+            n+'/'+total+'명'+
+            (n<total?' · 일부 기존값 유지':''),
+            n<total
+          );
+          return;
+        }
+
+        if(n===0){
+          feedback('NC 조회 실패 · 기존 기록 유지',true);
+          return;
+        }
+      }
+
+      feedback(
+        (limited?'기존 갱신 요청 확인 중':'NAS 수집 또는 대기 중')+
+        ' · '+Math.floor((Date.now()-started)/1000)+'초'
+      );
+
+      await pause(5000);
     }
-    feedback('공식 조회 또는 배포 지연 · 기존 데이터 유지. 새 데이터가 배포되면 자동 반영됩니다.',true);
-  }catch(e){feedback('공식 갱신 요청 확인 실패 · '+e.message+' · 기존 데이터 유지',true);}
-  finally{requesting=false;$('reload').disabled=false;$('reload').textContent='최신 데이터 불러오기';}
+
+    feedback(
+      '갱신 요청 대기 또는 수집 지연 · 완료 시 자동 반영',
+      true
+    );
+
+  }catch(e){
+    feedback('NAS 갱신 요청 실패 · '+e.message,true);
+
+  }finally{
+    requesting=false;
+    $('reload').disabled=false;
+    $('reload').textContent='최신 데이터 불러오기';
+  }
 }
-$('search').oninput=render;$('jobFilter').onchange=render;$('sort').onchange=render;$('period').onchange=draw;$('reload').onclick=requestRefresh;load();setInterval(load,60000);
+
+$('search').oninput=render;
+$('jobFilter').onchange=render;
+$('sort').onchange=render;
+$('period').onchange=draw;
+$('reload').onclick=requestRefresh;
+
+load();
+setInterval(load,60000);
+
 </script><script type="module">
 const SUPABASE_URL = "https://kerijbxpzspdmfozfxhh.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xq77arBm6c9x0hv8GLKIoA_9lguGWHO";
