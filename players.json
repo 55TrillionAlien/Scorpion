@@ -1,7 +1,7 @@
 {
   "source": "NC AION2",
-  "updatedAt": "2026-12-01T14:45:54+09:00",
-  "lastAttemptAt": "2026-12-01T14:45:54+09:00",
+  "updatedAt": "2026-12-01T15:03:25+09:00",
+  "lastAttemptAt": "2026-12-01T15:03:25+09:00",
   "successCount": 17,
   "totalCount": 17,
   "players": [
@@ -11,16 +11,16 @@
       "power": 1215687,
       "itemLevel": 7008,
       "characterId": "qkievOI_8Q3CkS_kBcpkiFfvHyghdM8rtmKrbGFWGhw=",
-      "updatedAt": "2026-12-01T14:45:14+09:00",
+      "updatedAt": "2026-12-01T15:02:45+09:00",
       "status": "success"
     },
     {
       "name": "시크한허니",
       "job": "궁성",
-      "power": 1142114,
+      "power": 1142174,
       "itemLevel": 6965,
       "characterId": "qkievOI_8Q3CkS_kBcpkiOLTEa8VroGWwz1LvSZwXtk=",
-      "updatedAt": "2026-12-01T14:45:16+09:00",
+      "updatedAt": "2026-12-01T15:02:47+09:00",
       "status": "success"
     },
     {
@@ -29,7 +29,7 @@
       "power": 1056207,
       "itemLevel": 6875,
       "characterId": "qkievOI_8Q3CkS_kBcpkiKd2cuC4fFwtmnp5Zy6Mdfo=",
-      "updatedAt": "2026-12-01T14:45:19+09:00",
+      "updatedAt": "2026-12-01T15:02:50+09:00",
       "status": "success"
     },
     {
@@ -38,7 +38,7 @@
       "power": 1036983,
       "itemLevel": 6717,
       "characterId": "qkievOI_8Q3CkS_kBcpkiCI3QSJ0q3FdY__bx9VZsNE=",
-      "updatedAt": "2026-12-01T14:45:21+09:00",
+      "updatedAt": "2026-12-01T15:02:52+09:00",
       "status": "success"
     },
     {
@@ -47,7 +47,7 @@
       "power": 707211,
       "itemLevel": 5647,
       "characterId": "qkievOI_8Q3CkS_kBcpkiC0IzWOSeV5dfUpwS44FQgI=",
-      "updatedAt": "2026-12-01T14:45:24+09:00",
+      "updatedAt": "2026-12-01T15:02:54+09:00",
       "status": "success"
     },
     {
@@ -56,7 +56,7 @@
       "power": 629456,
       "itemLevel": 5658,
       "characterId": "qkievOI_8Q3CkS_kBcpkiE9Jy3O5t27GcS_YaK-2bAw=",
-      "updatedAt": "2026-12-01T14:45:26+09:00",
+      "updatedAt": "2026-12-01T15:02:57+09:00",
       "status": "success"
     },
     {
@@ -65,7 +65,7 @@
       "power": 622012,
       "itemLevel": 5389,
       "characterId": "qkievOI_8Q3CkS_kBcpkiMxlfU9TUPxooro7It0z2TU=",
-      "updatedAt": "2026-12-01T14:45:28+09:00",
+      "updatedAt": "2026-12-01T15:02:59+09:00",
       "status": "success"
     },
     {
@@ -74,7 +74,7 @@
       "power": 582237,
       "itemLevel": 5235,
       "characterId": "qkievOI_8Q3CkS_kBcpkiFk8Q5CVRCZ-EaFWJWdsMpY=",
-      "updatedAt": "2026-12-01T14:45:31+09:00",
+      "updatedAt": "2026-12-01T15:03:02+09:00",
       "status": "success"
     },
     {
@@ -83,7 +83,7 @@
       "power": 582387,
       "itemLevel": 4991,
       "characterId": "qkievOI_8Q3CkS_kBcpkiFViq5XQshmUjzV9zeNJiYw=",
-      "updatedAt": "2026-12-01T14:45:33+09:00",
+      "updatedAt": "2026-12-01T15:03:04+09:00",
       "status": "success"
     },
     {
@@ -92,7 +92,7 @@
       "power": 575554,
       "itemLevel": 5394,
       "characterId": "qkievOI_8Q3CkS_kBcpkiJOYmBxMxGLvQ5hQD9T3-dI=",
-      "updatedAt": "2026-12-01T14:45:36+09:00",
+      "updatedAt": "2026-12-01T15:03:06+09:00",
       "status": "success"
     },
     {
@@ -101,7 +101,7 @@
       "power": 555420,
       "itemLevel": 5217,
       "characterId": "qkievOI_8Q3CkS_kBcpkiI_QTRBI5XX1SSo9MDXvGy8=",
-      "updatedAt": "2026-12-01T14:45:38+09:00",
+      "updatedAt": "2026-12-01T15:03:09+09:00",
       "status": "success"
     },
     {
@@ -110,7 +110,7 @@
       "power": 530761,
       "itemLevel": 4854,
       "characterId": "qkievOI_8Q3CkS_kBcpkiEP93tvgzZkj3k3SyfzdTWc=",
-      "updatedAt": "2026-12-01T14:45:40+09:00",
+      "updatedAt": "2026-12-01T15:03:11+09:00",
       "status": "success"
     },
     {
@@ -119,7 +119,7 @@
       "power": 545034,
       "itemLevel": 5032,
       "characterId": "qkievOI_8Q3CkS_kBcpkiKlCRpXHlTzbwzYcPwSUU70=",
-      "updatedAt": "2026-12-01T14:45:43+09:00",
+      "updatedAt": "2026-12-01T15:03:13+09:00",
       "status": "success"
     },
     {
@@ -128,7 +128,7 @@
       "power": 606556,
       "itemLevel": 4903,
       "characterId": "qkievOI_8Q3CkS_kBcpkiGJFXOe88l79RB8IcpA51oA=",
-      "updatedAt": "2026-12-01T14:45:45+09:00",
+      "updatedAt": "2026-12-01T15:03:16+09:00",
       "status": "success"
     },
     {
@@ -137,7 +137,7 @@
       "power": 488437,
       "itemLevel": 4413,
       "characterId": "qkievOI_8Q3CkS_kBcpkiLK_ppNmjsve2OoVJNWuUHg=",
-      "updatedAt": "2026-12-01T14:45:48+09:00",
+      "updatedAt": "2026-12-01T15:03:18+09:00",
       "status": "success"
     },
     {
@@ -146,7 +146,7 @@
       "power": 613773,
       "itemLevel": 5161,
       "characterId": "qkievOI_8Q3CkS_kBcpkiGCuk8H0Gyye_QEpWq5BuX0=",
-      "updatedAt": "2026-12-01T14:45:50+09:00",
+      "updatedAt": "2026-12-01T15:03:20+09:00",
       "status": "success"
     },
     {
@@ -155,7 +155,7 @@
       "power": 657175,
       "itemLevel": 5178,
       "characterId": "qkievOI_8Q3CkS_kBcpkiMBATZMagtW64gavjBiYgcA=",
-      "updatedAt": "2026-12-01T14:45:52+09:00",
+      "updatedAt": "2026-12-01T15:03:23+09:00",
       "status": "success"
     }
   ],
@@ -855,6 +855,11 @@
         "at": "2026-12-01T14:45:14+09:00",
         "power": 1215687,
         "itemLevel": 7008
+      },
+      {
+        "at": "2026-12-01T15:02:45+09:00",
+        "power": 1215687,
+        "itemLevel": 7008
       }
     ],
     "시크한허니": [
@@ -1552,6 +1557,11 @@
         "at": "2026-12-01T14:45:16+09:00",
         "power": 1142114,
         "itemLevel": 6965
+      },
+      {
+        "at": "2026-12-01T15:02:47+09:00",
+        "power": 1142174,
+        "itemLevel": 6965
       }
     ],
     "할만해진": [
@@ -2247,6 +2257,11 @@
       },
       {
         "at": "2026-12-01T14:45:19+09:00",
+        "power": 1056207,
+        "itemLevel": 6875
+      },
+      {
+        "at": "2026-12-01T15:02:50+09:00",
         "power": 1056207,
         "itemLevel": 6875
       }
@@ -2946,6 +2961,11 @@
         "at": "2026-12-01T14:45:21+09:00",
         "power": 1036983,
         "itemLevel": 6717
+      },
+      {
+        "at": "2026-12-01T15:02:52+09:00",
+        "power": 1036983,
+        "itemLevel": 6717
       }
     ],
     "파멸의염화": [
@@ -3641,6 +3661,11 @@
       },
       {
         "at": "2026-12-01T14:45:24+09:00",
+        "power": 707211,
+        "itemLevel": 5647
+      },
+      {
+        "at": "2026-12-01T15:02:54+09:00",
         "power": 707211,
         "itemLevel": 5647
       }
@@ -4340,6 +4365,11 @@
         "at": "2026-12-01T14:45:26+09:00",
         "power": 629456,
         "itemLevel": 5658
+      },
+      {
+        "at": "2026-12-01T15:02:57+09:00",
+        "power": 629456,
+        "itemLevel": 5658
       }
     ],
     "보조허니": [
@@ -5035,6 +5065,11 @@
       },
       {
         "at": "2026-12-01T14:45:28+09:00",
+        "power": 622012,
+        "itemLevel": 5389
+      },
+      {
+        "at": "2026-12-01T15:02:59+09:00",
         "power": 622012,
         "itemLevel": 5389
       }
@@ -5734,6 +5769,11 @@
         "at": "2026-12-01T14:45:31+09:00",
         "power": 582237,
         "itemLevel": 5235
+      },
+      {
+        "at": "2026-12-01T15:03:02+09:00",
+        "power": 582237,
+        "itemLevel": 5235
       }
     ],
     "공허의염화": [
@@ -6424,6 +6464,11 @@
       },
       {
         "at": "2026-12-01T14:45:33+09:00",
+        "power": 582387,
+        "itemLevel": 4991
+      },
+      {
+        "at": "2026-12-01T15:03:04+09:00",
         "power": 582387,
         "itemLevel": 4991
       }
@@ -7118,6 +7163,11 @@
         "at": "2026-12-01T14:45:36+09:00",
         "power": 575554,
         "itemLevel": 5394
+      },
+      {
+        "at": "2026-12-01T15:03:06+09:00",
+        "power": 575554,
+        "itemLevel": 5394
       }
     ],
     "할만해지": [
@@ -7803,6 +7853,11 @@
       },
       {
         "at": "2026-12-01T14:45:38+09:00",
+        "power": 555420,
+        "itemLevel": 5217
+      },
+      {
+        "at": "2026-12-01T15:03:09+09:00",
         "power": 555420,
         "itemLevel": 5217
       }
@@ -8492,6 +8547,11 @@
         "at": "2026-12-01T14:45:40+09:00",
         "power": 530761,
         "itemLevel": 4854
+      },
+      {
+        "at": "2026-12-01T15:03:11+09:00",
+        "power": 530761,
+        "itemLevel": 4854
       }
     ],
     "심연의염화": [
@@ -9177,6 +9237,11 @@
       },
       {
         "at": "2026-12-01T14:45:43+09:00",
+        "power": 545034,
+        "itemLevel": 5032
+      },
+      {
+        "at": "2026-12-01T15:03:13+09:00",
         "power": 545034,
         "itemLevel": 5032
       }
@@ -9866,6 +9931,11 @@
         "at": "2026-12-01T14:45:45+09:00",
         "power": 606556,
         "itemLevel": 4903
+      },
+      {
+        "at": "2026-12-01T15:03:16+09:00",
+        "power": 606556,
+        "itemLevel": 4903
       }
     ],
     "꽃뙈지": [
@@ -10551,6 +10621,11 @@
       },
       {
         "at": "2026-12-01T14:45:48+09:00",
+        "power": 488437,
+        "itemLevel": 4413
+      },
+      {
+        "at": "2026-12-01T15:03:18+09:00",
         "power": 488437,
         "itemLevel": 4413
       }
@@ -11240,6 +11315,11 @@
         "at": "2026-12-01T14:45:50+09:00",
         "power": 613773,
         "itemLevel": 5161
+      },
+      {
+        "at": "2026-12-01T15:03:20+09:00",
+        "power": 613773,
+        "itemLevel": 5161
       }
     ],
     "혼돈의염화": [
@@ -11545,6 +11625,11 @@
       },
       {
         "at": "2026-12-01T14:45:52+09:00",
+        "power": 657175,
+        "itemLevel": 5178
+      },
+      {
+        "at": "2026-12-01T15:03:23+09:00",
         "power": 657175,
         "itemLevel": 5178
       }
