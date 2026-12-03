@@ -105,7 +105,7 @@ def main():
         print('::warning::Some NC updates failed; last known values retained.')
 
 # SCORPION skill snapshot extension. Pilot first; set SKILL_PILOT = None after successful test.
-SKILL_PILOT = '어둠의염화'
+SKILL_PILOT = None
 SKILL_BUDGET_SECONDS = 180
 
 def skill_snapshot(equipment, details, collected):
