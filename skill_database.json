@@ -1,0 +1,99 @@
+{
+  "schema": "scorpion-skill-reference-v1",
+  "asOf": "2026-12-02",
+  "source": "https://xn--ok0b896b9wh.kr/wiki/skills",
+  "classes": {
+    "검성": "gladiator",
+    "수호성": "templar",
+    "궁성": "ranger",
+    "살성": "assassin",
+    "정령성": "elementalist",
+    "마도성": "sorcerer",
+    "치유성": "cleric",
+    "호법성": "chanter",
+    "권성": "fighter"
+  },
+  "skills": {
+    "11010000": {
+      "job": "검성",
+      "name": "절단의 맹타",
+      "category": "Active",
+      "traits": {
+        "1": {
+          "effect": "MP 소비량 -20%",
+          "unlockLevel": 8
+        },
+        "2": {
+          "effect": "시전 중 막기 +200",
+          "unlockLevel": 8
+        },
+        "3": {
+          "effect": "이동 중 시전 허용",
+          "unlockLevel": 8
+        },
+        "4": {
+          "effect": "적은 적을 맞힐수록 피해 최대 +12%",
+          "unlockLevel": 12
+        },
+        "5": {
+          "effect": "명중하면 파멸의 맹타 재사용 대기 1초 단축",
+          "unlockLevel": 16
+        }
+      }
+    },
+    "11170000": {
+      "job": "검성",
+      "name": "내려찍기",
+      "category": "Active",
+      "traits": {
+        "1": {
+          "effect": "HP 흡수 (원본 수치 확인 필요)",
+          "unlockLevel": 8
+        },
+        "2": {
+          "effect": "범위 공격으로 전환",
+          "unlockLevel": 8
+        },
+        "3": {
+          "effect": "올려치기 연계 개방",
+          "unlockLevel": 8
+        },
+        "4": {
+          "effect": "해당 스킬 치명타 +30%",
+          "unlockLevel": 12
+        },
+        "5": {
+          "effect": "광분 2중첩에서 추가 피해",
+          "unlockLevel": 16
+        }
+      }
+    },
+    "15310000": {
+      "job": "마도성",
+      "name": "집중의 기원",
+      "category": "Active",
+      "traits": {
+        "1": {
+          "effect": "MP 소비량 -10%",
+          "unlockLevel": 8
+        },
+        "2": {
+          "effect": "공격력 추가 +10%",
+          "unlockLevel": 8
+        },
+        "3": {
+          "effect": "최대 MP +500",
+          "unlockLevel": 8
+        },
+        "4": {
+          "effect": "전투 속도 +10%",
+          "unlockLevel": 12
+        },
+        "5": {
+          "effect": "전체 스킬 재사용 대기 10초 단축",
+          "unlockLevel": 16
+        }
+      }
+    }
+  }
+}
