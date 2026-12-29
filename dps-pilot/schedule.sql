@@ -1,0 +1,1 @@
+select cron.schedule('scorpion-dps-pilot','7,37 * * * *',$job$select scorpion_pilot.run();$job$);
