@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="color-scheme" content="light"><title>SCORPION</title><meta name="scorpion-build" content="scorpion-dps-v3.1-reference">
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="color-scheme" content="light"><title>SCORPION</title><meta name="scorpion-build" content="scorpion-dps-v4-growth">
 <!-- SCORPION COMMUNITY Open 1 -->
 <style>
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;padding:12px;font:14px "Malgun Gothic",Arial,sans-serif;color:#172b4d;min-height:100vh;background:#ffffff}main{max-width:1050px;margin:auto;padding:12px;background:transparent;border:0;border-radius:12px;box-shadow:none}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}h1{font-size:26px;margin:0}h1 small{font-size:12px;color:#64748b}p{font-size:12px;color:#475569;margin:5px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.stat{background:#f1f5fb;border:1px solid #d8e2ef;border-radius:7px;padding:6px 10px}.stat span{font-size:11px;display:block;color:#475569}.stat strong{font-size:22px;color:#1d4ed8}.toolbar,.controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}input,select,button,.btn{font:inherit;font-size:12px;border:1px solid #b8c6d7;border-radius:6px;background:white;padding:7px 9px;color:#172b4d}input{flex:1;min-width:120px}button,.btn{font-weight:bold;cursor:pointer;text-decoration:none}button.primary{color:white;background:#1d4ed8;border-color:#1d4ed8}a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}.wrap{overflow:auto;border:1px solid #d6dfeb;border-radius:7px}table{width:100%;border-collapse:collapse;table-layout:fixed;background:transparent;font-size:13px}th{background:rgba(229,237,248,.94);font-size:12px;padding:7px 3px;color:#223b58}td{padding:4px 3px;text-align:center;white-space:nowrap;border-bottom:1px solid #e4eaf2;font-variant-numeric:tabular-nums;line-height:1.4}td:nth-child(2){text-align:left;overflow:hidden;text-overflow:ellipsis}tbody tr{background:#ffffff}tbody tr.stripe{background:#f4f7fb}tbody tr.player:hover{background:rgba(232,241,255,.95)}td:nth-child(5),td:nth-child(7){color:#1746a2;font-weight:bold}.nick{font-weight:bold}.up{color:#08783e;font-weight:bold}.down{color:#b42318;font-weight:bold}.muted{color:#64748b}.warn{color:#9a3412}.job{border:0;background:none;padding:0;font:inherit;cursor:pointer}.stale{font-size:10px;color:#9a3412}.chart{background:rgba(255,255,255,.83);border:1px solid #d6dfeb;border-radius:8px;margin-top:10px;padding:9px}h2{font-size:16px;margin:0}#plot{width:100%;max-height:230px;display:block}footer{font-size:11px;color:#475569;margin-top:8px}@media(max-width:600px){body{padding:4px}main{padding:6px}h1{font-size:21px}.stat{padding:5px}.stat strong{font-size:17px}table{font-size:11px}th{font-size:10px;padding:5px 1px}td{padding:4px 1px}.stale{display:block}input,select,button,.btn{padding:6px;font-size:11px}}
@@ -83,7 +83,7 @@ header .title-copy p{white-space:nowrap;margin:4px 0 0}
 <p id="jobFilterCount" role="status" aria-live="polite"></p><p id="status" role="status">데이터 불러오는 중…</p><p id="refreshFeedback" role="status" aria-live="polite"></p><div class="wrap"><table><colgroup><col style="width:5%"><col style="width:17%"><col style="width:10%"><col style="width:9%"><col style="width:12%"><col style="width:13%"><col style="width:10%"><col style="width:14%"><col style="width:10%"></colgroup><thead><tr><th>순위</th><th>닉네임</th><th>캐릭터</th><th>직업</th><th>스킬 분석</th><th>전투력(K)</th><th>전일비</th><th>아이템 레벨</th><th>전일비</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p>전일비: 한국시간 어제 최종 정상 조회 대비. 기록 없으면 —. 닉네임 클릭 시 해당 행 바로 아래 성장 그래프 펼치기/접기. 상세보기는 NC 공식 캐릭터 정보실을 새 탭에서 엽니다.</p>
 <div id="chartParking" hidden><section class="chart" id="growthPanel"><h2 id="chartTitle">전투력 성장 추이</h2><div class="controls"><select id="period" aria-label="기간"><option value="24">일별 · 최근 24시간</option><option value="7">주별 · 최근 7일</option></select></div><svg id="plot" viewBox="0 0 640 200" role="img" aria-label="전투력 성장 그래프"></svg><p id="note"></p></section></div><footer>매시간 자동 갱신 예정</footer></section>
-<section id="page-dps" data-view="dps" hidden><iframe id="dpsPilotFrame" title="SCORPION 허수아비 기록" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;border:0;display:block;min-height:850px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;SCORPION DPS RECORD V3&lt;/title&gt;&lt;style&gt;
+<section id="page-dps" data-view="dps" hidden><div id="dpsV4"></div><iframe hidden id="dpsPilotFrame" title="SCORPION 허수아비 기록" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="width:100%;border:0;display:block;min-height:850px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;SCORPION DPS RECORD V3&lt;/title&gt;&lt;style&gt;
 *{box-sizing:border-box}body{font:15px system-ui,sans-serif;background:#f4f7fc;color:#152235;margin:0}main{max-width:1150px;margin:20px auto;padding:12px}section{background:white;border:1px solid #dbe4ef;border-radius:12px;padding:18px;margin:12px 0}h1,h2,h3,p{text-align:center}h1{letter-spacing:2px;color:#1746a2}p.note{font-size:13px;color:#526174;line-height:1.6}select,button,input{font:inherit;padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:white;max-width:100%}button{cursor:pointer}button.active{background:#1746a2;color:white} .controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;align-items:center}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stat{text-align:center;background:#eef4ff;border-radius:8px;padding:12px;display:grid;gap:6px}.stat strong{color:#1746a2;font-size:20px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:9px 8px;text-align:center;border-bottom:1px solid #e2e8f0}th{background:#eef3fa;font-size:13px}tr[data-pick]{cursor:pointer}tr[data-pick]:hover,tr.selected{background:#e8f0ff}.plot{position:relative;max-width:100%;overflow:auto}.plot svg{display:block;min-width:520px;width:100%;height:auto}.tip{position:absolute;pointer-events:none;background:#19283e;color:white;border-radius:8px;padding:10px;font-size:12px;line-height:1.65;z-index:2;max-width:95%;white-space:pre-line;box-shadow:0 4px 12px #0003}.legend{display:flex;gap:16px;justify-content:center;font-size:13px}.mine{color:#2358bb}.bench{color:#78889d}.empty{text-align:center;color:#64748b;padding:24px}.badge{font-size:12px;background:#fff1d6;border:1px solid #edd6a8;padding:8px;border-radius:8px;text-align:center} @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}section{padding:10px}main{padding:8px}.stat strong{font-size:17px}td,th{padding:7px 5px}}
 
 .compare-card{border:1px solid #cad7e8;border-radius:10px;margin:14px 0;padding:14px;background:#fff}.compare-card h2{font-size:17px;margin:0 0 9px}.record-picker{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.record-picker select{min-width:0;max-width:100%;font-size:13px}.duel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duel-col{background:#eef4ff;border-radius:8px;padding:12px;text-align:center;min-width:0}.duel-col.best{background:#f1f4f8}.duel-col small,.duel-col strong,.duel-col span{display:block;overflow-wrap:anywhere}.duel-col strong{font-size:clamp(17px,3vw,25px);color:#1746a2;margin:6px 0;font-variant-numeric:tabular-nums}.duel-col.best strong{color:#374151}.duel-col span{font-size:12px}.duel-bar{height:9px;border-radius:8px;background:#dce5f1;overflow:hidden;margin:9px 0 3px}.duel-bar i{display:block;height:100%;background:#2358bb}.best .duel-bar i{background:#78889d}.duel-summary{font-size:14px;text-align:center;margin:10px 0 4px}.duel-summary strong{color:#1746a2}.compare-card .note{margin:5px 0}.compare-card .controls button{font-size:13px}.legend{flex-wrap:wrap}.compare-card [hidden]{display:none!important}#compare h2{font-size:17px}#detail&gt;table{white-space:normal;table-layout:fixed}#detail&gt;table td{overflow-wrap:anywhere}tr.selected{outline:1px solid #91b5ef;outline-offset:-1px}@media(max-width:650px){.compare-card{padding:9px}.duel{gap:5px}.duel-col{padding:8px 4px}.duel-col strong{font-size:18px}.record-picker select{width:100%}.duel-summary{font-size:13px}}
@@ -424,7 +424,7 @@ navigate();
  const cols='record_key,character_name,server_id,class_name,combat_power,dps,cp_min,cp_max,benchmark_dps,benchmark_name,benchmark_server_id,benchmark_power,battle_detail,benchmark_detail,source_generated_at';
  let rosterCache=null,rosterAt=0,requestController=null;
  async function getRoster(){if(rosterCache&&Date.now()-rosterAt<300000)return rosterCache;const res=await fetch('./members.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error('명단 HTTP '+res.status);const data=await res.json();if(!Array.isArray(data)||!data.length||data.some(x=>typeof x!=='string'||!x.trim()))throw Error('명단 형식 오류');rosterCache=[...new Set(data.map(x=>x.trim()))];rosterAt=Date.now();return rosterCache}
- function open(){if(!view.hidden)f.contentWindow?.postMessage({type:'scorpion-dps-open-v2'},'*')}
+ function open(){if(!view.hidden&&!f.hidden)f.contentWindow?.postMessage({type:'scorpion-dps-open-v2'},'*')}
  f.addEventListener('load',open);new MutationObserver(open).observe(view,{attributes:true,attributeFilter:['hidden']});window.addEventListener('hashchange',()=>setTimeout(open,0));setInterval(open,300000);setTimeout(open,0);
  window.addEventListener('message',async e=>{if(e.source!==f.contentWindow||!e.data)return;const d=e.data;if(d.type==='scorpion-dps-height'){if(Number.isFinite(d.height)&&d.height>0)f.style.height=Math.max(850,Math.min(200000,Math.ceil(d.height)+8))+'px';return}if(d.type!=='scorpion-dps-request-v2'||!Number.isInteger(d.id)||typeof d.name!=='string'||d.name.length>100)return;
  requestController?.abort();const controller=new AbortController();requestController=controller;const timer=setTimeout(()=>controller.abort(),55000);let roster=null,rosterWarning=false;
@@ -433,4 +433,107 @@ navigate();
  if(requestController===controller)f.contentWindow.postMessage({type:'scorpion-dps-result-v2',id:d.id,name,rows,roster,rosterWarning},'*');
  }catch(err){if(requestController===controller)f.contentWindow.postMessage({type:'scorpion-dps-result-v2',id:d.id,error:err.name==='AbortError'?'조회 시간 초과':String(err.message||err)},'*')}finally{clearTimeout(timer)}
  });
+function startDpsGrowth(){
+ const host=document.getElementById('dpsV4'),root=host.attachShadow({mode:'open'});
+ root.innerHTML="<style>\n:host{display:block;font:14px/1.55 \"Malgun Gothic\",Arial,sans-serif;color:#162942;font-variant-numeric:tabular-nums;--line:#dbe4ef;--blue:#1e52bd;--teal:#08776f}\n*{box-sizing:border-box}[hidden]{display:none!important}h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.8px}h3{font-size:16px}p,small{font-size:12px;color:#53657c}button,select{cursor:pointer;background:white;color:#263e60;border:1px solid #ccd8e6;padding:9px 12px;font:inherit;font-size:13px;border-radius:8px;max-width:100%}button:disabled{opacity:.55}button:hover,select:hover{border-color:var(--blue)}button[aria-pressed=true],#reload{background:#193c77;color:white;border-color:#193c77}\nheader,nav,.tools,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.line{justify-content:space-between}header{margin:16px 0 12px}nav{gap:4px}#status{margin:8px 0 12px}section{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;background:white}\n.tools{background:#f2f6fb;border-radius:10px;padding:10px}.tools label{font-size:12px;font-weight:bold}.tools select{margin-left:4px}.tools #reload{margin-left:auto}\n.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.card{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.card strong{display:block;font-size:clamp(17px,2vw,24px);letter-spacing:-.6px;color:var(--blue)}.card:first-child{background:#183869;border-color:#183869}.card:first-child strong{color:white}.card:first-child small{color:#d8e7ff}\n.bar{display:grid;grid-template-columns:100px 1fr 95px;gap:12px;align-items:center;margin:10px 0;font-size:13px}.bar b{text-align:right}.bar span{background:#edf2f8;border-radius:4px;height:10px;overflow:hidden}.bar i{display:block;height:100%;background:#82a2d4;border-radius:4px}.bar:first-child i{background:var(--teal)}.bar:first-child{color:var(--teal);font-weight:bold}\n#insight{background:#eff7f6;color:#105a56;border-radius:8px;padding:10px;margin:10px 0;font-size:13px}#chart{overflow:auto}svg{width:100%;min-width:470px;display:block}svg text{fill:#53657c;font-size:12px}.scroll{overflow-x:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:13px}td,th{text-align:right;border-bottom:1px solid #e5ecf5;padding:9px 10px}td:first-child,th:first-child{text-align:left}th{background:#f1f5fb;color:#48617e}tr.active,tr:hover{background:#eef6ff}td button{padding:4px 8px;font-weight:bold;color:var(--blue)}.pos{color:#08776f}.neg{color:#ae442b}a{color:var(--blue)}.muted{margin-top:8px}#pick{min-width:0;width:100%;margin-top:10px}#empty{padding:25px;text-align:center}#archiveNote{margin-bottom:10px}\n@media(max-width:670px){.cards{grid-template-columns:repeat(2,1fr);gap:6px}.card,section{padding:10px}.tools{padding:8px;gap:6px}.tools label{width:100%;display:flex;align-items:center;justify-content:space-between}.tools select{width:77%}#reload{width:100%}.bar{grid-template-columns:80px 1fr 78px;gap:6px;font-size:12px}h2{font-size:19px}nav button{padding:7px 10px}.card small{font-size:11px}}\n</style>\n<header><div><h2>허수아비 성장 분석</h2><p>루드라 · 60초 · NotMeter 공개 점수</p></div><nav><button id=\"growth\" aria-pressed=\"true\">성장 분석</button><button id=\"archive\" aria-pressed=\"false\">기존 기록</button></nav></header>\n<p id=\"archiveNote\" hidden>이전 수집 방식으로 저장한 기록입니다. 성장 분석 집계와 분리되어 있습니다.</p>\n<div id=\"panel\">\n<div class=\"tools\"><label>캐릭터<select id=\"who\"></select></label><label>기간<select id=\"when\"><option value=\"0\">전체 기간</option><option value=\"7\">최근 7일</option><option value=\"30\">최근 30일</option></select></label><button id=\"reload\">최신 기록 불러오기</button></div>\n<p id=\"status\" role=\"status\" aria-live=\"polite\">공개 점수 조회 준비 중</p>\n<p id=\"empty\" hidden></p>\n<div id=\"results\" hidden>\n<div class=\"line\"><h3 id=\"title\"></h3><small id=\"range\"></small></div>\n<select id=\"pick\" aria-label=\"분석할 공개 점수\"></select>\n<div class=\"cards\" id=\"cards\"></div>\n<section><div class=\"line\"><h3>동일 직업 · 전투력 구간 비교</h3><small id=\"basis\"></small></div><div id=\"bars\"></div><p id=\"insight\"></p><p id=\"asof\"></p></section>\n<section><div class=\"line\"><h3>공개 점수 추이</h3><nav><button id=\"raw\" aria-pressed=\"true\">DPS</button><button id=\"relative\" aria-pressed=\"false\">중앙값 대비</button></nav></div><div id=\"chart\"></div><p>점은 처음 확인한 공개 파일 시각을 기준으로 표시합니다. 같은 시각의 점수에는 선후 관계가 없습니다.</p></section>\n<section><div class=\"line\"><h3>개인별 공개 기록</h3><small>날짜를 선택하면 위 비교에 반영됩니다.</small></div><div class=\"scroll\"><table><thead><tr><th>최초 확인 (KST)</th><th>전투력</th><th>DPS</th><th>구간 중앙값</th><th>중앙값 대비</th><th>이전 대비</th></tr></thead><tbody id=\"records\"></tbody></table></div></section>\n</div>\n<p class=\"muted\">실제 측정 일시는 공개되지 않습니다. 같은 캐릭터·직업·전투력·60초 피해량은 한 점수로 집계하며, 기간 필터는 최초 확인일 기준입니다. 모든 시도가 공개되지는 않습니다.</p>\n<p class=\"muted\">비교 기준은 점수와 함께 처음 확보한 낫미터기 전체 기간 통계입니다. 전투력 80만 미만은 통합 구간이며, 구간이 바뀌면 비교 기준도 달라집니다. <a href=\"https://notmeter.com/?view=ranking\" target=\"_blank\" rel=\"noopener noreferrer\">낫미터기 열기 ↗</a></p>\n</div>";
+ const el=id=>root.getElementById(id),put=(id,t)=>el(id).textContent=t,fmt=n=>Number.isFinite(n)?Math.round(n).toLocaleString('ko-KR'):'—';
+ const date=t=>new Date(Date.parse(t)+32400000).toISOString().slice(0,16).replace('T','-').replace(/-(\d\d:\d\d)$/,' $1');
+ const pct=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(1)+'%':'—',dps=r=>r.damage/60,rel=r=>r.stats?.median?100*(dps(r)/r.stats.median-1):null;
+ const id=r=>[r.job,r.cp,r.damage].join('/'),time=r=>Date.parse(r.first_seen);
+ const create=(parent,tag,t,cls)=>{const n=document.createElement(tag);n.textContent=t??'';if(cls)n.className=cls;parent.append(n);return n};
+ let rows=[],shown=[],selected='',base='',relative=false,busy=false,loadedAt=0;
+ const previous=r=>{const list=shown.filter(x=>x.job===r.job&&time(x)<time(r));return list.length&&(!list[1]||time(list[1])!==time(list[0]))?list[0]:null};
+ const change=r=>{const p=previous(r);return p?100*(dps(r)/dps(p)-1):null};
+ function draw(r){
+  const box=el('chart');box.replaceChildren();
+  const pts=shown.map(x=>({x:time(x),y:relative?rel(x):dps(x),r:x})).filter(o=>Number.isFinite(o.y));
+  if(!pts.length){box.textContent='비교 통계가 없습니다.';return}
+  const first=Math.min(...pts.map(o=>o.x)),last=Math.max(...pts.map(o=>o.x));
+  let lo=Math.min(...pts.map(o=>o.y)),hi=Math.max(...pts.map(o=>o.y));
+  if(relative){lo=Math.min(0,lo);hi=Math.max(0,hi)}
+  const pad=Math.max((hi-lo)*.15,Math.abs(hi)*.02,1);lo-=pad;hi+=pad;
+  const X=x=>first===last?390:95+(x-first)/(last-first)*590,Y=y=>162-(y-lo)/(hi-lo)*135;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 740 202');svg.setAttribute('aria-label',relative?'중앙값 대비 변화':'공개 DPS 변화');box.append(svg);
+  const add=(tag,attrs,t,parent=svg)=>{let n=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(t)n.textContent=t;parent.append(n);return n};
+  for(let i=0;i<4;i++){const val=lo+i*(hi-lo)/3,y=Y(val);add('line',{x1:84,x2:698,y1:y,y2:y,stroke:'#e3ebf3'});add('text',{x:76,y:y+4,'text-anchor':'end'},relative?pct(val):fmt(val))}
+  if(relative)add('line',{x1:84,x2:698,y1:Y(0),y2:Y(0),stroke:'#08776f','stroke-dasharray':'5 3'});
+  for(const x of new Set([first,last]))add('text',{x:X(x),y:189,'text-anchor':'middle'},date(new Date(x).toISOString()).slice(5,10));
+  const distinct=pts.filter(p=>pts.filter(o=>o.x===p.x).length===1);
+  if(distinct.length===pts.length)add('polyline',{points:pts.map(p=>X(p.x)+','+Y(p.y)).join(' '),fill:'none',stroke:'#91afd9','stroke-width':2});
+  for(const p of pts){const on=p.r===r;const c=add('circle',{cx:X(p.x),cy:Y(p.y),r:on?6:4,stroke:'white',fill:on?'#08776f':'#235fc7',cursor:'pointer'});add('title',{},date(p.r.first_seen)+' · '+fmt(p.r.cp)+' CP · '+fmt(dps(p.r))+' DPS',c);c.onclick=()=>choose(p.r)}
+ }
+ function choose(r){
+  selected=id(r);el('pick').value=selected;
+  const s=r.stats, own=dps(r),p=previous(r);
+  put('title',r.member+' · '+r.job);put('range',shown.length+'개 점수 · 최초 확인 '+date(r.first_seen)+' KST');
+  const cards=el('cards');cards.replaceChildren();
+  for(const [name,val,note] of [['선택 DPS',fmt(own),'전투력 '+fmt(r.cp)],['이전 점수 대비',pct(change(r)),p?'이전 DPS '+fmt(dps(p)):'비교 가능한 이전 점수 없음'],['구간 중앙값 대비',pct(rel(r)),'중앙값 '+fmt(s?.median)],['기간 최고 DPS',fmt(Math.max(...shown.map(dps))),'선택 기간 공개 점수 기준']]){
+   const card=create(cards,'div','','card');create(card,'small',name);create(card,'strong',val);create(card,'small',note)
+  }
+  const bars=el('bars');bars.replaceChildren();
+  put('basis',s?((s.high===800000?'80만 미만':fmt(s.low)+(s.high?' ~ '+fmt(s.high-1):' 이상'))+' · '+fmt(s.count)+'명'):'비교 자료 없음');
+  if(s){
+   const max=Math.max(s.max,own);
+   for(const [label,val] of [['내 DPS',own],['중앙값',s.median],['상위 25% 기준',s.p75],['상위 10% 기준',s.p90],['구간 최고',s.max]]){
+    const line=create(bars,'div','','bar');create(line,'div',label);create(create(line,'span'),'i').style.width=(100*val/max)+'%';create(line,'b',fmt(val))
+   }
+   put('insight',[[25,s.p75],[10,s.p90]].map(([pc,t])=>'상위 '+pc+'% 기준'+(own<t?'까지 '+fmt(Math.ceil(t-own))+' DPS 필요':' 충족')).join(' · '));
+   put('asof','통계 기준 '+date(s.at)+' KST · 내 공개 점수와 구간 대표값을 비교한 결과로 실제 순위와 다를 수 있습니다.')
+  }else{put('insight','이 점수와 같은 시점의 통계가 없습니다.');put('asof','')}
+  draw(r);
+  for(const tr of el('records').children)tr.classList.toggle('active',tr.dataset.id===selected)
+ }
+ function render(){
+  const member=el('who').value,days=Number(el('when').value);
+  shown=rows.filter(r=>r.member===member&&(!days||time(r)>=Date.now()-days*86400000)).sort((a,b)=>time(b)-time(a)||b.damage-a.damage);
+  el('results').hidden=!shown.length;el('empty').hidden=!!shown.length;
+  if(!shown.length){put('empty',member+' · 선택 기간에 확인된 공개 점수가 없습니다.');return}
+  const body=el('records'),pick=el('pick');body.replaceChildren();pick.replaceChildren();
+  for(const r of shown){
+    pick.add(new Option(date(r.first_seen)+' · '+fmt(r.cp)+' CP · '+fmt(dps(r))+' DPS',id(r)));
+    const tr=create(body,'tr');tr.dataset.id=id(r);
+    const btn=create(create(tr,'td'),'button',date(r.first_seen));btn.onclick=()=>{choose(r);el('title').scrollIntoView({block:'start',behavior:'smooth'})};
+    for(const val of [r.cp,dps(r),r.stats?.median])create(tr,'td',fmt(val));
+    for(const val of [rel(r),change(r)])create(tr,'td',pct(val),val>0?'pos':val<0?'neg':'')
+  }
+  choose(shown.find(r=>id(r)===selected)||shown[0])
+ }
+ async function refresh(){
+  if(busy)return;busy=true;el('reload').disabled=true;put('status','공개 점수와 구간 통계를 불러오는 중…');
+  try{
+   const read=async suffix=>{
+    const res=await fetch(url.replace('scorpion_dps_records','scorpion_dps_'+suffix),{headers:{apikey:key},cache:'no-store',signal:AbortSignal.timeout(18000)});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const a=await res.json();if(!Array.isArray(a))throw Error('응답 형식 오류');return a
+   };
+   const [members,latest]=await Promise.all([getRoster(),read('online?select=generated_at&order=generated_at.desc&limit=1')]);
+   if(!latest.length)throw Error('집계 대기 중');
+   const data=[];
+   for(let i=0;i<50000;i+=500){let page=await read('growth?select=*&order=member,job,cp,damage&limit=500&offset='+i);data.push(...page);if(page.length<500)break}
+   const who=el('who'),last=who.value;
+   rows=data.filter(r=>members.includes(r.member));who.replaceChildren();
+   for(const n of members)who.add(new Option(n+' · '+rows.filter(r=>r.member===n).length+'건',n));
+   who.value=members.includes(last)?last:members.find(n=>rows.some(r=>r.member===n))||members[0];
+   base='원본 '+date(latest[0].generated_at)+' KST · '+new Set(rows.map(r=>r.member)).size+'/'+members.length+'명 · 누적 '+rows.length+'개 점수 · 매시 07분·37분 수집';
+   put('status',base);render();loadedAt=Date.now()
+  }catch(err){put('status',(base?base+' · 이전 결과 유지 · ':'')+'조회 실패 ('+err.message+'). 다시 불러와 주세요.')}
+  finally{busy=false;el('reload').disabled=false}
+ }
+ el('who').onchange=el('when').onchange=()=>{selected='';render()};
+ el('pick').onchange=()=>choose(shown.find(r=>id(r)===el('pick').value));
+ el('reload').onclick=()=>{rosterAt=0;selected='';refresh()};
+ for(const mode of ['raw','relative'])el(mode).onclick=()=>{
+  relative=mode==='relative';el('relative').setAttribute('aria-pressed',String(relative));el('raw').setAttribute('aria-pressed',String(!relative));draw(shown.find(r=>id(r)===selected))
+ };
+ function toggle(old){
+  f.hidden=!old;el('panel').hidden=old;el('archiveNote').hidden=!old;
+  el('growth').setAttribute('aria-pressed',String(!old));el('archive').setAttribute('aria-pressed',String(old));
+  if(old)open();else if(!view.hidden&&Date.now()-loadedAt>60000)refresh()
+ }
+ el('growth').onclick=()=>toggle(false);el('archive').onclick=()=>toggle(true);
+ const sync=()=>{if(!view.hidden&&f.hidden&&Date.now()-loadedAt>240000)refresh()};
+ new MutationObserver(sync).observe(view,{attributes:true,attributeFilter:['hidden']});setInterval(sync,300000);toggle(false);
+}
+startDpsGrowth();
 })();</script></body></html>
