@@ -483,7 +483,7 @@ function startDpsGrowth(){
   sel.value=name;sel.onchange=()=>pick(i,sel.value);
   if(!r){create(c,'p','수집된 공개 점수가 없습니다. 개인 기록 유무와 공개 설정은 이 화면에서 확인할 수 없습니다.');return}
   const ps=create(c,'select');ps.setAttribute('aria-label',side+' 기록');
-  for(const x of list)ps.add(new Option((x===list[0]?'최고 · ':'')+fmt(dps(x))+' DPS · '+fmt(+x.cp)+' CP'+(x.detail?' · 상세':''),id(x)));
+  for(const x of list)ps.add(new Option((x===list[0]?'최고 · ':'')+fmt(dps(x))+' DPS · '+fmt(+x.cp)+' CP'+(x.archived?' · 보관 상세':x.detail?' · 상세':''),id(x)));
   ps.value=id(r);ps.onchange=()=>pick(i,name,list.find(x=>id(x)===ps.value));
   create(c,'strong',fmt(dps(r))+' DPS');
   create(c,'div','전투력 '+fmt(+r.cp)+' · 총 타수 '+fmt(r.detail?.hitCount));
@@ -559,21 +559,24 @@ function startDpsGrowth(){
   if(busy)return;busy=true;el('reload').disabled=true;el('status').textContent='점수와 전투 상세를 불러오는 중…';
   try{
    const [roster,data,details,latest]=await Promise.all([getRoster(),pages('growth?select=member,job,cp,damage,first_seen&order=member,job,cp,damage'),
-    pages('records?select=character_name,class_name,combat_power,dps,battle_detail&server_id=eq.2011&battle_detail=not.is.null&order=record_key').catch(()=>null),
+    pages('records?select=character_name,class_name,combat_power,dps,first_seen_at,battle_detail&server_id=eq.2011&battle_detail=not.is.null&order=record_key').catch(()=>null),
     read('online?select=generated_at&order=generated_at.desc&limit=1').catch(()=>[])]);
    if(!data.length||!roster.length)throw Error('명단 또는 점수 응답이 비어 있습니다');
-   const map=new Map();
+   const map=new Map(),seen=new Set(data.map(id));
    for(const r of details||[]){
     const detail=r.battle_detail,damage=Math.round(r.dps*60);
     if(+detail?.totalDamage!==damage||!Array.isArray(detail.skills))continue;
     const k=id({member:r.character_name,job:r.class_name,cp:r.combat_power,damage});
-    if(!map.has(k))map.set(k,detail)
+    if(!map.has(k))map.set(k,detail);
+    if(!seen.has(k)&&Number.isFinite(Date.parse(r.first_seen_at))){
+     data.push({member:r.character_name,job:r.class_name,cp:r.combat_power,damage,first_seen:r.first_seen_at,archived:true});seen.add(k)
+    }
    }
    members=roster;detailOK=!!details;
    rows=data.filter(x=>members.includes(x.member)).map(x=>({...x,detail:map.get(id(x))})).sort((a,b)=>b.damage-a.damage||time(b)-time(a));
    if(!members.includes(names[0]))names[0]=members.find(n=>records(n).length)||members[0];
    if(!members.includes(names[1]))names[1]=members.find(n=>n!==names[0]&&records(n)[0]?.job===current(0)?.job)||members.find(n=>n!==names[0]&&records(n).length)||members[0];
-   el('status').textContent='조회 '+new Set(rows.map(r=>r.member)).size+'/'+members.length+'명 · 누적 '+rows.length+'개 점수 · 원본 '+(latest[0]?date(latest[0].generated_at)+' KST':'시각 미확인')+(details?'':' · 전투 상세 조회 실패');
+   el('status').textContent='조회 '+new Set(rows.map(r=>r.member)).size+'/'+members.length+'명 · 누적 '+rows.length+'개 점수'+(rows.some(x=>x.archived)?' (보관 상세 '+rows.filter(x=>x.archived).length+'건 포함)':'')+' · 원본 '+(latest[0]?date(latest[0].generated_at)+' KST':'시각 미확인')+(details?'':' · 전투 상세 조회 실패');
    render();loaded=Date.now()
   }catch(e){el('status').textContent='조회 실패 · '+e.message+(loaded?' · 이전 결과 유지':'')}
   finally{busy=false;el('reload').disabled=false}
